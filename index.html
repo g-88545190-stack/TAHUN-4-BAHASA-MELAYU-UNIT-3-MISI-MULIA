@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahun 4 Bahasa Melayu • Unit 3: Misi Mulia (hlm. 9–13)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
+      background: linear-gradient(135deg, #FEF3C7 0%, #E0F2FE 50%, #DCFCE7 100%);
+      min-height: 100vh;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    /* 主立体卡片容器 */
+    .panel-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 4px solid #0284C7;
+      box-shadow: 0 10px 0 #0369A1, 0 18px 28px rgba(3, 105, 161, 0.16);
+      border-radius: 28px;
+    }
+
+    /* 闪卡容器 */
+    .flashcard-box {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 4px solid #F59E0B;
+      box-shadow: 0 8px 0 #D97706;
+      border-radius: 24px;
+      transition: all 0.25s ease;
+    }
+    .flashcard-box.is-grammar {
+      background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%);
+      border-color: #8B5CF6;
+      box-shadow: 0 8px 0 #6D28D9;
+    }
+
+    /* 3D 按钮特效 */
+    .btn-3d {
+      transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      top: 0;
+    }
+    .btn-3d:active:not(:disabled) {
+      top: 4px;
+      box-shadow: 0 1px 0 currentColor !important;
+    }
+    .btn-3d:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(40%);
+    }
+
+    /* 选项按钮 */
+    .option-btn {
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      box-shadow: 0 5px 0 #38BDF8;
+      color: #0C4A6E;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #F0F9FF;
+      border-color: #0284C7;
+      transform: translateY(-2px);
+    }
+
+    /* 弹跳出现动画 */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      75% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    /* 答错抖动 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* 句子挖空槽 */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 4px dashed #F59E0B;
+      background-color: #FEF3C7;
+      border-radius: 10px;
+      color: #B45309;
+      font-weight: 800;
+      transition: all 0.25s ease;
+    }
+    .blank-slot.filled-right {
+      border-bottom: 4px solid #10B981;
+      background-color: #D1FAE5;
+      color: #065F46;
+      transform: scale(1.04);
+    }
+    .blank-slot.filled-wrong {
+      border-bottom: 4px solid #EF4444;
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* 较难国语字旁边的华语括弧注释 */
+    .hint-cn {
+      color: #4338CA;
+      font-size: 0.78em;
+      font-weight: 700;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 1px 6px;
+      border-radius: 8px;
+      margin-left: 2px;
+      display: inline-block;
+    }
+
+    /* 倒计时最后 7 秒红框紧张呼吸闪烁 */
+    @keyframes urgentBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); border-color: #EF4444; }
+      50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); border-color: #B91C1C; }
+    }
+    .tension-border {
+      animation: urgentBorder 0.52s infinite;
+    }
+
+    /* 贪吃蛇游戏画布样式 */
+    #snakeCanvas {
+      background-color: #064E3B;
+      border: 4px solid #10B981;
+      border-radius: 20px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center">
+
+  <!-- ==================== 顶部导航与音效控制栏 ==================== -->
+  <header class="w-full max-w-7xl flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+    <div class="flex items-center gap-2.5 bg-white/95 px-4 py-2 rounded-full shadow-md border-2 border-emerald-500">
+      <span class="text-2xl">🦸‍♂️</span>
+      <div>
+        <h1 class="text-sm sm:text-lg font-black text-emerald-950 leading-tight">Tahun 4 Bahasa Melayu • Unit 3: Misi Mulia (hlm. 9–13)</h1>
+        <p class="text-xs text-emerald-700 font-bold">左栏 Flashcard (5秒/张) ➔ 右栏三步闭环闯关 (静默读题5秒 • 作答30秒 • 100%掌握)</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- 静音默读提示徽章 -->
+      <span class="hidden sm:inline-flex items-center gap-1 bg-indigo-50 border border-indigo-300 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-2xl">
+        🤫 静默阅读模式（不朗读答案）
+      </span>
+
+      <!-- 背景音乐开关 -->
+      <button id="bgmBtn" onclick="toggleBGM()" class="btn-3d bg-amber-100 border-2 border-amber-400 shadow-[0_4px_0_#D97706] text-amber-900 font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5">
+        <span id="bgmIcon">🎵</span>
+        <span id="bgmText">背景音乐开</span>
+      </button>
+
+      <!-- 返回主页 -->
+      <button id="homeBtn" onclick="returnToMenu()" class="hidden btn-3d bg-rose-100 border-2 border-rose-400 shadow-[0_4px_0_#E11D48] text-rose-800 font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+        🏠 选择关卡
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. 学生登录与关卡选择主页 ==================== -->
+  <section id="menuScreen" class="w-full max-w-5xl panel-card p-6 sm:p-8 text-center my-auto">
+    <div class="text-5xl sm:text-6xl mb-2">🦸‍♂️👑🤝🐍🍎</div>
+    <span class="inline-block bg-emerald-100 text-emerald-900 border border-emerald-300 px-3.5 py-1 rounded-full text-xs sm:text-sm font-black mb-2">
+      四年级华小国语 Tahun 4 SJKC • Tema 1: Harmoni Sentiasa (Unit 3)
+    </span>
+    <h2 class="text-2xl sm:text-4xl font-black text-sky-950 mb-3">Unit 3: Misi Mulia 闪卡与贪吃蛇闯关</h2>
+
+    <!-- 学生资料输入 -->
+    <div class="bg-sky-50/90 border-2 border-sky-200 rounded-3xl p-4 max-w-lg mx-auto mb-5 text-left">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-black text-sky-900 mb-1">🧑‍🎓 学生姓名 (Nama Murid)：</label>
+          <input id="studentNameInput" type="text" placeholder="例如：Tan Jia En 陈佳恩" class="w-full px-3.5 py-2 rounded-xl border-2 border-sky-300 font-bold text-gray-800 focus:outline-none focus:border-sky-600 bg-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-black text-sky-900 mb-1">🏫 班级 (Kelas)：</label>
+          <select id="studentClassInput" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 font-bold text-gray-800 focus:outline-none focus:border-sky-600 bg-white text-sm">
+            <option value="4M">4M</option>
+            <option value="4K">4K</option>
+            <option value="4B">4B</option>
+            <option value="4J">4J</option>
+            <option value="4A">4A</option>
+            <option value="4C">4C</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关卡选择网格 -->
+    <div class="text-left max-w-4xl mx-auto mb-5">
+      <div class="text-xs sm:text-sm font-black text-sky-900 mb-2.5 text-center">
+        👇 请选择要挑战的关卡（左边必须逐张看满 5 秒闪卡，右边才会解锁开始三步测验）：
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button onclick="startStage('stage1')" class="btn-3d bg-amber-50 hover:bg-amber-100 border-3 border-amber-400 shadow-[0_5px_0_#D97706] rounded-2xl p-4 text-left">
+          <div class="flex items-center justify-between">
+            <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-md">Bahagian 1 • 15 张闪卡</span>
+            <span class="text-xs font-black text-amber-800">hlm. 9–11</span>
+          </div>
+          <div class="text-base sm:text-lg font-black text-amber-950 mt-1">📖 生字 #1 – #15 (含 Simpulan Bahasa)</div>
+          <p class="text-xs font-bold text-amber-800 mt-1">memudahkan 方便 ➔ tingkah laku 举动（含熟语 minta diri 告辞）</p>
+        </button>
+
+        <button onclick="startStage('stage2')" class="btn-3d bg-sky-50 hover:bg-sky-100 border-3 border-sky-400 shadow-[0_5px_0_#0284C7] rounded-2xl p-4 text-left">
+          <div class="flex items-center justify-between">
+            <span class="bg-sky-600 text-white text-xs font-black px-2.5 py-0.5 rounded-md">Bahagian 2 • 19 张闪卡</span>
+            <span class="text-xs font-black text-sky-800">hlm. 11–13</span>
+          </div>
+          <div class="text-base sm:text-lg font-black text-sky-950 mt-1">👑 生字 #16 – #30 + Kata Ganti Nama 语法</div>
+          <p class="text-xs font-bold text-sky-800 mt-1">lucu 滑稽 ➔ hajat 愿望 + 宫廷代词 (beta / patik / tuanku) 与指示代词 (sana / sini)</p>
+        </button>
+
+        <button onclick="startStage('quick')" class="btn-3d bg-emerald-50 hover:bg-emerald-100 border-3 border-emerald-400 shadow-[0_5px_0_#059669] rounded-2xl p-4 text-left">
+          <div class="flex items-center justify-between">
+            <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-md">综合快测 • 12 题</span>
+            <span class="text-xs font-black text-emerald-800">必玩贪吃蛇 30 秒</span>
+          </div>
+          <div class="text-base sm:text-lg font-black text-emerald-950 mt-1">⚡ 随堂综合快测 (10 生字 + 2 语法)</div>
+          <p class="text-xs font-bold text-emerald-800 mt-1">精选高频词汇与 Kata Ganti Nama 语法，完成 10 题启动 3 关加速贪吃蛇！</p>
+        </button>
+
+        <button onclick="startStage('all')" class="btn-3d bg-gradient-to-r from-rose-500 to-orange-500 border-3 border-rose-800 shadow-[0_5px_0_#9F1239] rounded-2xl p-4 text-left text-white">
+          <div class="flex items-center justify-between">
+            <span class="bg-white/25 text-white text-xs font-black px-2.5 py-0.5 rounded-md">🏆 Cabaran Penuh • 34 张卡</span>
+            <span class="text-xs font-black text-amber-200">100% 掌握大师</span>
+          </div>
+          <div class="text-base sm:text-lg font-black mt-1">🔥 全部 30 生词熟语 + 4 组语法大挑战</div>
+          <p class="text-xs font-bold text-rose-100 mt-1">完整攻克第 9–13 页所有生字、Kata Dasar 词根与宫廷/指示代词语法！</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- 核心游戏机制提示条 -->
+    <div class="bg-slate-100 border-2 border-slate-200 rounded-2xl p-3 max-w-4xl mx-auto text-xs font-bold text-slate-700 flex flex-wrap justify-center gap-x-5 gap-y-1.5">
+      <span>🔒 <strong>左闪卡防跳过：</strong>每张看满 5 秒才解锁下一张</span>
+      <span>👀 <strong>5 秒读题锁：</strong>静默读题 5 秒后开启 30 秒倒计时（不读出答案）</span>
+      <span>🔄 <strong>三步闭环：</strong>选国语填句 ➔ 选华语意思 ➔ 选 Kata Dasar（若有）</span>
+      <span>🎁 <strong>答对 5 题：</strong>抽 Bonus 技能卡</span>
+      <span>🐍 <strong>每完成 10 题：</strong>玩 30 秒贪吃蛇（吃 5 个升一关，共 3 关越跑越快）！</span>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 左右分屏学习与闯关工作区 ==================== -->
+  <main id="gameWorkspace" class="hidden w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+    <!-- 左栏 (5列)：Flashcard 记忆闪卡区 -->
+    <section class="lg:col-span-5 panel-card p-5 sm:p-6 flex flex-col justify-between border-amber-500 shadow-[0_10px_0_#D97706]">
+      <div>
+        <!-- 左栏顶栏 -->
+        <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b-2 border-amber-200">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🗂️</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-amber-950">左边：Flashcard 记忆闪卡</h2>
+              <p class="text-xs font-bold text-amber-700">每张至少学习 5 秒，全部看完解锁右边测验</p>
+            </div>
+          </div>
+          <span id="fcCounterBadge" class="bg-amber-200 text-amber-950 font-black px-3 py-1 rounded-full text-xs sm:text-sm">
+            1 / 15
+          </span>
+        </div>
+
+        <!-- 闪卡进度条 -->
+        <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border border-amber-300 mb-4">
+          <div id="fcProgressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 5%;"></div>
+        </div>
+
+        <!-- 闪卡内容卡片 -->
+        <div id="flashcardCard" class="flashcard-box p-4 sm:p-5 text-center">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="fcNumTag" class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-lg">#1</span>
+            <span id="fcTypeTag" class="bg-white/90 border border-amber-300 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">📖 Kosa Kata 生词</span>
+          </div>
+
+          <!-- 国语生词与音节划分 -->
+          <div id="fcMainTerm" class="text-2xl sm:text-3xl font-black text-sky-950 mt-1">
+            memudahkan
+          </div>
+          <div id="fcSyllables" class="text-xs sm:text-sm font-extrabold text-amber-800 mb-1.5">
+            音节划分：(me/mu/dah/kan)
+          </div>
+
+          <!-- 华语意思 -->
+          <div class="my-1.5">
+            <span id="fcChineseMeaning" class="inline-block bg-rose-100 border-2 border-rose-300 text-rose-800 text-lg sm:text-xl font-black px-4 py-1 rounded-2xl">
+              方便
+            </span>
+          </div>
+
+          <!-- Kata Dasar / Sinonim / Antonim 标签组 -->
+          <div id="fcTagsRow" class="flex flex-wrap items-center justify-center gap-1.5 my-2">
+          </div>
+
+          <!-- 记忆小妙招 (帮助学生记住每个字的华语意思) -->
+          <div class="bg-amber-100/95 border-2 border-amber-300 rounded-2xl p-3 text-left my-2">
+            <div class="text-xs font-black text-amber-900 mb-0.5 flex items-center gap-1">
+              <span>💡</span>
+              <span id="fcTipHeader">记忆华语意思小妙招 (Cara Mengingat)：</span>
+            </div>
+            <p id="fcMemoryTip" class="text-xs sm:text-sm font-bold text-amber-950 leading-relaxed">
+              词根是 mudah（容易），建了桥之后居民过河变得很容易，所以 memudahkan 就是“方便”！
+            </p>
+          </div>
+
+          <!-- 课本例句 (较难字附华语括弧注释) -->
+          <div class="bg-white/95 border-2 border-sky-200 rounded-2xl p-3 text-left">
+            <div class="text-xs font-black text-sky-700 mb-0.5">📖 课本例句 (Ayat Contoh)：</div>
+            <p id="fcSentence" class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+              Jambatan (桥) itu dibina (被建造) untuk <span class="text-sky-700 underline font-black">memudahkan</span> penduduk (居民) pergi ke seberang sungai (河对岸).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 闪卡底部翻页与 5 秒强制倒计时按钮 -->
+      <div class="mt-4 pt-3 border-t-2 border-amber-100">
+        <div class="flex items-center justify-between gap-3">
+          <button id="fcPrevBtn" onclick="prevFlashcard()" class="btn-3d bg-gray-200 border-2 border-gray-400 shadow-[0_4px_0_#9CA3AF] text-gray-800 font-extrabold px-4 py-3 rounded-2xl text-sm">
+            ⬅️ 上一张
+          </button>
+
+          <button id="fcNextBtn" onclick="nextFlashcard()" disabled class="flex-1 btn-3d bg-emerald-500 border-2 border-emerald-700 shadow-[0_4px_0_#047857] text-white font-black px-4 py-3 rounded-2xl text-sm sm:text-base">
+            <span id="fcNextLabel">⏳ 请仔细学习 (5s)</span>
+          </button>
+        </div>
+
+        <div id="fcUnlockedHint" class="hidden mt-2.5 bg-emerald-100 border-2 border-emerald-400 text-emerald-900 rounded-2xl p-2 text-center text-xs font-black animate-pop">
+          🎉 本关闪卡已全部学完，右边测验已解锁！随时可翻阅左边闪卡复习。
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏 (7列)：Quiz 三步闭环闯关区 -->
+    <section id="quizPanel" class="lg:col-span-7 panel-card p-5 sm:p-7 relative flex flex-col justify-between overflow-hidden">
+
+      <!-- 严格防跳过锁定遮罩层 -->
+      <div id="quizLockCover" class="absolute inset-0 bg-slate-900/86 backdrop-blur-xs z-20 flex flex-col items-center justify-center p-6 text-center text-white">
+        <div class="bg-white/15 border-2 border-white/30 rounded-3xl p-6 sm:p-8 max-w-md backdrop-blur-md">
+          <div class="text-6xl mb-3 animate-bounce">🔒</div>
+          <h3 class="text-2xl font-black text-amber-300 mb-2">测验区暂未解锁！</h3>
+          <p class="text-sm sm:text-base font-bold text-sky-100 leading-relaxed mb-4">
+            不能跳过左边的 Flashcard 直接完成测验哦！<br/>
+            请先认真看完左边本关全部 <strong id="lockTotalCardsText">15</strong> 张闪卡（每张至少 5 秒），学完后右边测验会自动开启。
+          </p>
+          <div class="bg-black/45 rounded-2xl px-4 py-2.5 text-sm font-black text-emerald-300 border border-emerald-400/40">
+            闪卡学习进度：<span id="lockProgressText">0 / 15</span> 张已完成
+          </div>
+        </div>
+      </div>
+
+      <!-- 测验上部内容 -->
+      <div>
+        <!-- 顶栏：100% 掌握进度 + 30秒计时器 + 积分与连胜 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b-2 border-sky-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="bg-emerald-100 text-emerald-950 font-black px-2.5 py-1 rounded-xl border border-emerald-300 text-xs">
+              🎯 已完全掌握：<span id="masteredCountText" class="text-emerald-600 text-sm">0</span> / <span id="totalGoalText">15</span>
+            </span>
+            <span id="requeueBadge" class="hidden bg-amber-100 text-amber-900 font-black px-2.5 py-1 rounded-xl border border-amber-400 text-xs animate-pulse">
+              🔁 错题重练：<span id="requeueCountText">0</span>
+            </span>
+            <span class="bg-emerald-100 text-emerald-900 font-black px-2.5 py-1 rounded-xl border border-emerald-400 text-xs" title="每完成 10 题启动 30 秒贪吃蛇小游戏">
+              🐍 距贪吃蛇：<span id="snakeCountdownText">10</span>题
+            </span>
+          </div>
+
+          <!-- 5秒读题锁 / 30秒作答倒计时器 -->
+          <div class="flex-1 min-w-[160px] max-w-xs mx-auto">
+            <div class="flex justify-between items-center text-xs font-black mb-1">
+              <span id="timerPhaseLabel" class="text-amber-700">👀 仔细阅读句子...</span>
+              <span id="timerValueText" class="text-sm sm:text-base text-amber-800 font-black">5s</span>
+            </div>
+            <div class="w-full h-3.5 bg-gray-200 rounded-full overflow-hidden border border-gray-300 p-0.5">
+              <div id="timerProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-200" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- 得分与连胜计数器 -->
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-2xl border border-slate-300 text-xs font-black">
+            <span class="text-indigo-700">⭐ <span id="scorePointsText">0</span>分</span>
+            <span class="text-gray-300">|</span>
+            <span class="text-orange-600" title="每全对 5 题获得 Bonus 技能！">🔥 <span id="streakCountText">0</span>/5</span>
+          </div>
+        </div>
+
+        <!-- 🎒 Bonus 技能背包栏 -->
+        <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-black text-amber-900">
+            <span>🎁</span>
+            <span>Bonus 技能栏 <span class="text-[11px] font-bold text-amber-700">(每全对5题解锁1个)</span>：</span>
+            <span id="doubleScoreIndicator" class="hidden bg-rose-500 text-white text-[11px] px-2 py-0.5 rounded-full animate-bounce">
+              ✨ 2x 双倍积分生效中 (<span id="doubleChargesLeft">0</span>题)
+            </span>
+          </div>
+          <div id="bonusInventoryBar" class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-gray-400 italic">暂无技能，全对 5 题即可抽取！</span>
+          </div>
+        </div>
+
+        <!-- 三步作答进度胶囊条 -->
+        <div class="grid grid-cols-3 gap-1.5 mb-3 text-center">
+          <div id="pillStep1" class="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-sky-600 text-white shadow-sm">
+            1️⃣ 选国语字填入句子
+          </div>
+          <div id="pillStep2" class="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gray-200 text-gray-500">
+            2️⃣ 选出华语意思
+          </div>
+          <div id="pillStep3" class="px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gray-200 text-gray-500">
+            3️⃣ 选出 Kata Dasar
+          </div>
+        </div>
+
+        <!-- 5 秒读题锁提示横幅 -->
+        <div id="readWaitBanner" class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2 mb-3 text-center">
+          <span id="readWaitText" class="text-xs sm:text-sm font-black text-amber-900">
+            ⏳ 作答前请先仔细阅读句子和括弧华语提示（5 秒后解锁选项）...
+          </span>
+        </div>
+
+        <!-- 题目展示框 -->
+        <div class="bg-sky-50/90 border-2 border-sky-200 rounded-3xl p-4 sm:p-5 mb-4 text-center relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span id="promptHelperNote" class="text-xs font-bold text-indigo-700">💡 括弧内为较难国语字的华语意思，协助你理解句子：</span>
+            <span id="mistakeFlagBadge" class="hidden bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-black px-2 py-0.5 rounded-lg">
+              ⚠️ 本题曾出错，请继续完成所有步骤，稍后将重练
+            </span>
+          </div>
+          <div id="quizQuestionBox" class="text-lg sm:text-2xl font-black text-slate-800 leading-relaxed">
+            Jambatan (桥) itu dibina (被建造) untuk <span class="blank-slot">______</span> penduduk (居民) pergi ke seberang sungai (河对岸).
+          </div>
+        </div>
+
+        <!-- 4 个选项按钮区 -->
+        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        </div>
+      </div>
+
+      <!-- 底部反馈栏 -->
+      <div id="quizFeedbackArea" class="mt-4 pt-3 border-t-2 border-sky-100 text-center min-h-[44px] flex items-center justify-center">
+        <span class="text-xs sm:text-sm font-bold text-gray-500">请先静默读题 5 秒，倒计时结束后立即开启 30 秒作答 ⏱️</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. 每答对 5 题 Bonus 技能奖励抽取弹窗 ==================== -->
+  <div id="bonusModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+    <div class="panel-card max-w-xl w-full p-6 sm:p-7 text-center border-amber-500 shadow-[0_10px_0_#D97706] animate-pop">
+      <div class="text-5xl sm:text-6xl mb-2">🎁🎉🌟</div>
+      <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-xs font-black mb-1">
+        Syabas! 累计全对达到 5 题倍数！
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-black text-sky-950">恭喜获得 Bonus 技能奖励！</h2>
+      <p class="text-xs sm:text-sm font-bold text-gray-600 mt-1 mb-4">请从下方 4 种强力道具中任选 1 个放入你的技能背包（答题时随时点击使用）：</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <button onclick="claimBonusSkill('time')" class="btn-3d bg-sky-50 hover:bg-sky-100 border-3 border-sky-400 shadow-[0_4px_0_#0284C7] rounded-2xl p-3.5">
+          <div class="text-lg font-black text-sky-950">⏰ 延长回答时间</div>
+          <p class="text-xs font-bold text-sky-800 mt-1">在答题倒计时中点击使用，立即增加 <strong>+15 秒</strong> 作答时间！</p>
+        </button>
+
+        <button onclick="claimBonusSkill('hint')" class="btn-3d bg-amber-50 hover:bg-amber-100 border-3 border-amber-400 shadow-[0_4px_0_#D97706] rounded-2xl p-3.5">
+          <div class="text-lg font-black text-amber-950">💡 智能提示卡</div>
+          <p class="text-xs font-bold text-amber-800 mt-1">在当前步骤点击使用，自动帮你<strong>排除 2 个错误选项</strong>！</p>
+        </button>
+
+        <button onclick="claimBonusSkill('double')" class="btn-3d bg-rose-50 hover:bg-rose-100 border-3 border-rose-400 shadow-[0_4px_0_#E11D48] rounded-2xl p-3.5">
+          <div class="text-lg font-black text-rose-950">✨ 分数翻倍卡</div>
+          <p class="text-xs font-bold text-rose-800 mt-1">使用后接下来 <strong>3 道全对题目</strong> 获得的积分全部 <strong>2 倍翻倍</strong>！</p>
+        </button>
+
+        <button onclick="claimBonusSkill('shield')" class="btn-3d bg-emerald-50 hover:bg-emerald-100 border-3 border-emerald-400 shadow-[0_4px_0_#059669] rounded-2xl p-3.5">
+          <div class="text-lg font-black text-emerald-950">🔄 错题护盾 / 重答卡</div>
+          <p class="text-xs font-bold text-emerald-800 mt-1">答错时点击可<strong>免除重练惩罚</strong>，或直接消除 1 道错题队列！</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 每 10 题 30 秒 3 关加速贪吃蛇小游戏弹窗 ==================== -->
+  <div id="snakeGameModal" class="hidden fixed inset-0 bg-slate-900/85 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+    <div id="snakeModalCard" class="panel-card max-w-lg w-full p-5 text-center border-emerald-600 shadow-[0_10px_0_#15803D] animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="bg-emerald-100 text-emerald-950 font-black px-3 py-1 rounded-full text-xs sm:text-sm">
+          🐍 贪吃蛇：第 <span id="snakeLevelText" class="text-emerald-700 font-black">1</span> / 3 关
+        </span>
+        <span class="bg-amber-100 text-amber-900 font-black px-3 py-1 rounded-full text-xs sm:text-sm">
+          🍎 本关进度：<span id="snakeApplesText">0</span> / 5
+        </span>
+        <span id="snakeTimerBadge" class="bg-rose-100 text-rose-800 font-black px-3 py-1 rounded-full text-xs sm:text-sm">
+          ⏱️ 总倒计时：<span id="snakeTimeLeft">30</span>s
+        </span>
+      </div>
+
+      <p id="snakeStatusBanner" class="text-xs sm:text-sm font-bold text-gray-700 mb-2.5">
+        已答满 10 题！控制贪吃蛇吃掉 <strong>🍎 红苹果</strong>，每吃 <strong>5 个</strong> 升一关（越跑越快，共 3 关，总限时 30 秒）！
+      </p>
+
+      <div class="flex justify-center mb-3">
+        <canvas id="snakeCanvas" width="360" height="280" class="w-full max-w-[360px] h-auto"></canvas>
+      </div>
+
+      <!-- 触屏与鼠标方向键 + 实时奖励分 -->
+      <div class="flex items-center justify-between gap-3 max-w-[360px] mx-auto">
+        <div class="bg-emerald-50 border-2 border-emerald-300 px-3 py-2 rounded-2xl text-center">
+          <div class="text-[11px] font-black text-emerald-800">贪吃蛇加分</div>
+          <div class="text-lg font-black text-emerald-600">+<span id="snakeBonusPts">0</span> 分</div>
+          <div class="text-[10px] font-bold text-gray-500">支持键盘方向键</div>
+        </div>
+
+        <!-- 十字方向大按钮（适配平板/手机触屏） -->
+        <div class="grid grid-cols-3 gap-1.5 w-44">
+          <div></div>
+          <button onclick="changeSnakeDir(0, -1)" class="btn-3d bg-amber-300 border-2 border-amber-600 shadow-[0_3px_0_#B45309] text-amber-950 font-black py-2 rounded-xl text-base">⬆️</button>
+          <div></div>
+          <button onclick="changeSnakeDir(-1, 0)" class="btn-3d bg-amber-300 border-2 border-amber-600 shadow-[0_3px_0_#B45309] text-amber-950 font-black py-2 rounded-xl text-base">⬅️</button>
+          <button onclick="changeSnakeDir(0, 1)" class="btn-3d bg-amber-300 border-2 border-amber-600 shadow-[0_3px_0_#B45309] text-amber-950 font-black py-2 rounded-xl text-base">⬇️</button>
+          <button onclick="changeSnakeDir(1, 0)" class="btn-3d bg-amber-300 border-2 border-amber-600 shadow-[0_3px_0_#B45309] text-amber-950 font-black py-2 rounded-xl text-base">➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 100% 掌握通关成绩单弹窗 ==================== -->
+  <div id="summaryModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+    <div class="panel-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-center animate-pop">
+      <div class="text-6xl mb-2">🏆👑🎊</div>
+      <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full text-xs font-black mb-1">
+        100% Penguasaan • 全部题目 100% 掌握通关！
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-black text-sky-950">Tahniah! 恭喜达到 100% 掌握率！</h2>
+      <p id="summaryStudentMeta" class="text-sm font-extrabold text-indigo-700 mt-1">Tahun 4 Bahasa Melayu • Unit 3: Misi Mulia</p>
+
+      <div class="grid grid-cols-3 gap-3 my-5">
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+          <div class="text-xs font-black text-emerald-700">最终掌握率</div>
+          <div class="text-2xl sm:text-3xl font-black text-emerald-600">100%</div>
+        </div>
+        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3">
+          <div class="text-xs font-black text-sky-700">最终总积分</div>
+          <div id="sumTotalScore" class="text-2xl sm:text-3xl font-black text-sky-600">0</div>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+          <div class="text-xs font-black text-amber-700">总作答轮次</div>
+          <div id="sumTotalAttempts" class="text-2xl sm:text-3xl font-black text-amber-600">0</div>
+        </div>
+      </div>
+
+      <div class="text-left mb-5">
+        <div class="text-xs font-black text-gray-600 mb-1.5">📋 完整作答与错题攻克记录：</div>
+        <div id="sumReviewList" class="max-h-56 overflow-y-auto space-y-1.5 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="startStage(currentStageKey)" class="btn-3d bg-emerald-500 border-2 border-emerald-700 shadow-[0_4px_0_#047857] text-white font-black py-3 px-6 rounded-2xl text-sm">
+          🔄 再挑战本关一次
+        </button>
+        <button onclick="returnToMenu()" class="btn-3d bg-sky-500 border-2 border-sky-700 shadow-[0_4px_0_#0369A1] text-white font-black py-3 px-6 rounded-2xl text-sm">
+          🏠 返回选择其他关卡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 完整 JavaScript 题库与三步闭环 + 3关加速贪吃蛇逻辑 ==================== -->
+  <script>
+    // =========================================================================
+    // 1. Unit 3: Misi Mulia (hlm. 9–13 全部 30 生词熟语 + 4 组 Kata Ganti Nama)
+    // =========================================================================
+    const UNIT3_BM_DATA = [
+      // --- #1 - #15 (Bahagian 1: hlm. 9–11) ---
+      {
+        id: "1", isGrammar: false, word: "memudahkan", syllables: "me/mu/dah/kan",
+        kataDasar: "mudah", sinonim: "menyenangkan 便利", antonim: "menyusahkan 麻烦",
+        meaning: "方便",
+        tip: "词根（Kata Dasar）是 mudah（容易），建了桥以后居民过河变得很容易，所以 memudahkan 就是“方便”！",
+        sentenceHTML: "Jambatan (桥) itu dibina (被建造) untuk <span class='blank-slot'>______</span> penduduk (居民) pergi ke seberang sungai (河对岸).",
+        bmOptions: ["memudahkan", "menghiburkan", "menjayakan", "menyayangi"],
+        zhOptions: ["方便", "娱乐", "使成功", "疼爱"],
+        kdOptions: ["mudah", "susah", "senang", "jambatan"]
+      },
+      {
+        id: "2", isGrammar: false, word: "pergerakan", syllables: "per/ge/ra/kan",
+        kataDasar: "gerak", sinonim: null, antonim: null,
+        meaning: "行动",
+        tip: "词根（Kata Dasar）是 gerak（动），加上 per-...-an 变成名词，脚骨折后不方便走动，就是“行动”受限制！",
+        sentenceHTML: "<span class='blank-slot'>______</span> Encik Ravi terbatas (受限制) selepas kakinya patah (断) akibat kemalangan (意外).",
+        bmOptions: ["Pergerakan", "Permintaan", "Pertanyaan", "Pendaftaran"],
+        zhOptions: ["行动", "要求", "询问；疑问", "登记"],
+        kdOptions: ["gerak", "jalan", "patah", "lari"]
+      },
+      {
+        id: "3", isGrammar: false, word: "orang kurang upaya", syllables: "o/rang ku/rang u/pa/ya",
+        kataDasar: null, sinonim: "OKU 残障人士", antonim: null,
+        meaning: "残疾人士",
+        tip: "orang 是“人”，kurang upaya 是“缺乏身体能力”，合起来就是需要社会关怀与帮助的“残疾人士”（简称 OKU）！",
+        sentenceHTML: "Zaki membantu <span class='blank-slot'>______</span> itu melintas jalan (过马路).",
+        bmOptions: ["orang kurang upaya", "kerja amal", "kraf tangan", "pusat komuniti"],
+        zhOptions: ["残疾人士", "慈善工作", "手工艺品", "社区中心"]
+      },
+      {
+        id: "4", isGrammar: false, word: "mengubah suai", syllables: "me/ngu/bah suai",
+        kataDasar: "ubah suai", sinonim: null, antonim: null,
+        meaning: "改装",
+        tip: "ubah 是“改变”，suai 是“合适”，把摩托车重新改造得适合弟弟骑行，就是“改装”！",
+        sentenceHTML: "Encik Chua <span class='blank-slot'>______</span> motosikal itu supaya dapat ditunggang (被骑) oleh adiknya yang berkaki kudung (截断).",
+        bmOptions: ["mengubah suai", "menghiburkan", "menjayakan", "menghadap"],
+        zhOptions: ["改装", "娱乐", "使成功", "谒见"],
+        kdOptions: ["ubah suai", "ubah", "suai", "tunggang"]
+      },
+      {
+        id: "5", isGrammar: false, word: "badut", syllables: "ba/dut",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "小丑",
+        tip: "涂着红鼻子、穿着彩色衣服在台上逗小朋友哈哈大笑的表演者，就是“小丑”（badut）！",
+        sentenceHTML: "Aksi (表演动作) <span class='blank-slot'>______</span> itu sungguh mencuit hati (令人开心).",
+        bmOptions: ["badut", "wad", "kolej", "teater"],
+        zhOptions: ["小丑", "病房", "学院", "戏剧"]
+      },
+      {
+        id: "6", isGrammar: false, word: "kolej", syllables: "ko/lej",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "学院",
+        tip: "kolej 读音跟英语 College 一模一样！中学毕业后继续深造读医学的高等学府就是“学院”！",
+        sentenceHTML: "Kakak Pei Zhi belajar dalam bidang perubatan (医学领域) di sebuah <span class='blank-slot'>______</span> swasta (私立).",
+        bmOptions: ["kolej", "wad", "badut", "teater"],
+        zhOptions: ["学院", "病房", "小丑", "戏剧"]
+      },
+      {
+        id: "7", isGrammar: false, word: "kerja amal", syllables: "ker/ja a/mal",
+        kataDasar: null, sinonim: "kerja kebajikan 公益活动", antonim: null,
+        meaning: "慈善工作",
+        tip: "kerja 是“工作”，amal 是“善行/做好事”，不求回报帮水灾灾民打扫房子就是“慈善工作”！",
+        sentenceHTML: "Abang Faris dan kawan-kawannya membuat <span class='blank-slot'>______</span> dengan membantu mangsa banjir (水灾灾民) membersihkan rumah.",
+        bmOptions: ["kerja amal", "silap mata", "kraf tangan", "tingkah laku"],
+        zhOptions: ["慈善工作", "魔术", "手工艺品", "举动"]
+      },
+      {
+        id: "8", isGrammar: false, word: "menghiburkan", syllables: "meng/hi/bur/kan",
+        kataDasar: "hibur", sinonim: "menggembirakan 使人快乐", antonim: null,
+        meaning: "娱乐",
+        tip: "词根是 hibur，同义词 menggembirakan（使人快乐），唱歌给孤儿院小朋友听带给他们欢乐，就是“娱乐”！",
+        sentenceHTML: "Hafiz dan Su Yin bernyanyi untuk <span class='blank-slot'>______</span> kanak-kanak di Rumah Anak Yatim (孤儿院) Nur Kasih.",
+        bmOptions: ["menghiburkan", "memudahkan", "menyayangi", "menghadap"],
+        zhOptions: ["娱乐", "方便", "疼爱", "谒见"],
+        kdOptions: ["hibur", "gembira", "nyanyi", "hiburan"]
+      },
+      {
+        id: "9", isGrammar: false, word: "wad", syllables: "wad",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "病房",
+        tip: "wad 读音跟英语 Ward 相同，医院里医生治疗住院病人的房间就是“病房”！",
+        sentenceHTML: "Doktor Hamdan sedang merawat (治疗) pesakit (病人) di <span class='blank-slot'>______</span> kanak-kanak.",
+        bmOptions: ["wad", "kolej", "badut", "teater"],
+        zhOptions: ["病房", "学院", "小丑", "戏剧"]
+      },
+      {
+        id: "10", isGrammar: false, word: "ceria", syllables: "ce/ria",
+        kataDasar: null, sinonim: "gembira 开心", antonim: "muram 忧郁",
+        meaning: "愉快",
+        tip: "收到妈妈送的新洋娃娃，脸蛋笑得灿烂又开心，ceria 就是心情开朗、“愉快”！",
+        sentenceHTML: "Wajah (脸庞) Jia Chien <span class='blank-slot'>______</span> apabila mendapat patung (洋娃娃) baharu daripada ibunya.",
+        bmOptions: ["ceria", "lucu", "percuma", "terbuka"],
+        zhOptions: ["愉快", "滑稽", "免费", "公开"]
+      },
+      {
+        id: "11", isGrammar: false, word: "permintaan", syllables: "per/min/ta/an",
+        kataDasar: "minta", sinonim: null, antonim: null,
+        meaning: "要求",
+        tip: "词根是 minta（请求/要），加上 per-...-an 变成名词，爸爸答应买脚踏车实现孩子的愿望，就是满足他的“要求”！",
+        sentenceHTML: "Encik Chee Ming menunaikan (履行) <span class='blank-slot'>______</span> anaknya untuk membeli sebuah basikal.",
+        bmOptions: ["permintaan", "pertanyaan", "pendaftaran", "pergerakan"],
+        zhOptions: ["要求", "询问；疑问", "登记", "行动"],
+        kdOptions: ["minta", "tanya", "daftar", "tunai"]
+      },
+      {
+        id: "12", isGrammar: false, word: "minta diri", syllables: "min/ta di/ri",
+        kataDasar: null, sinonim: "mohon pulang 请求回家", antonim: null,
+        meaning: "告辞",
+        tip: "课本第10页 Simpulan Bahasa（熟语）：minta 是“请求”，diri 是“自己”，宴会结束后礼貌地向主人说要回家了，就是“告辞”！",
+        sentenceHTML: "Tetamu (客人) itu <span class='blank-slot'>______</span> (Simpulan Bahasa 熟语) untuk pulang selepas majlis (宴会) selesai.",
+        bmOptions: ["minta diri", "kerja amal", "silap mata", "kraf tangan"],
+        zhOptions: ["告辞", "慈善工作", "魔术", "手工艺品"]
+      },
+      {
+        id: "13", isGrammar: false, word: "menari", syllables: "me/na/ri",
+        kataDasar: "tari", sinonim: null, antonim: null,
+        meaning: "跳舞",
+        tip: "词根是 tari（舞，如 tarian 舞蹈），加上前缀 me-（这里 t 变成 n），一边看儿童节目一边手舞足蹈就是“跳舞”！",
+        sentenceHTML: "Adik <span class='blank-slot'>______</span> sambil menonton rancangan (节目) kanak-kanak di televisyen.",
+        bmOptions: ["menari", "menghadap", "berkenan", "menyayangi"],
+        zhOptions: ["跳舞", "谒见", "乐意", "疼爱"],
+        kdOptions: ["tari", "tarian", "nari", "lagu"]
+      },
+      {
+        id: "14", isGrammar: false, word: "silap mata", syllables: "si/lap ma/ta",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "魔术",
+        tip: "silap 是“看错/眼花”，mata 是“眼睛”，让你眼睛看花、把东西变不见的神奇表演就是“魔术”！",
+        sentenceHTML: "Aksi menghilangkan barang (把物品变不见) dalam persembahan <span class='blank-slot'>______</span> itu memukau (吸引住) penonton.",
+        bmOptions: ["silap mata", "kraf tangan", "kerja amal", "burung nuri"],
+        zhOptions: ["魔术", "手工艺品", "慈善工作", "鹦鹉"]
+      },
+      {
+        id: "15", isGrammar: false, word: "tingkah laku", syllables: "ting/kah la/ku",
+        kataDasar: null, sinonim: "kelakuan 行为", antonim: null,
+        meaning: "举动",
+        tip: "同义词是 kelakuan（行为），形容一个人平时表现出来的有礼貌的言行和动作，tingkah laku 就是“举动”！",
+        sentenceHTML: "<span class='blank-slot'>______</span> Shu Fang yang sopan (有礼貌) itu disukai oleh rakan-rakannya.",
+        bmOptions: ["Tingkah laku", "Kraf tangan", "Silap mata", "Kerja amal"],
+        zhOptions: ["举动", "手工艺品", "魔术", "慈善工作"]
+      },
+
+      // --- #16 - #30 (Bahagian 2: hlm. 11–12) ---
+      {
+        id: "16", isGrammar: false, word: "lucu", syllables: "lu/cu",
+        kataDasar: null, sinonim: "kelakar 诙谐", antonim: null,
+        meaning: "滑稽",
+        tip: "同义词是 kelakar（诙谐/好笑），让人看了忍不住捧腹大笑的喜剧动作就是“滑稽”！",
+        sentenceHTML: "Mereka ketawa apabila melihat aksi <span class='blank-slot'>______</span> pelawak (喜剧演员) itu.",
+        bmOptions: ["lucu", "ceria", "percuma", "terbuka"],
+        zhOptions: ["滑稽", "愉快", "免费", "公开"]
+      },
+      {
+        id: "17", isGrammar: false, word: "kraf tangan", syllables: "kraf ta/ngan",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "手工艺品",
+        tip: "kraf 音译自英语 Craft，tangan 是“手”，用竹子和藤条亲手编织出来的作品就是“手工艺品”！",
+        sentenceHTML: "Nenek Jiha menghasilkan (制作) <span class='blank-slot'>______</span> daripada buluh (竹子), rotan (藤), dan daun mengkuang (露兜树叶).",
+        bmOptions: ["kraf tangan", "silap mata", "tingkah laku", "pusat komuniti"],
+        zhOptions: ["手工艺品", "魔术", "举动", "社区中心"]
+      },
+      {
+        id: "18", isGrammar: false, word: "percuma", syllables: "per/cu/ma",
+        kataDasar: null, sinonim: null, antonim: "berbayar 收费",
+        meaning: "免费",
+        tip: "不用付任何学费（tidak perlu membayar yuran）就能参加课程，percuma 就是“免费”！",
+        sentenceHTML: "Peserta (参赛者) tidak perlu membayar yuran (费用) untuk menyertai kelas itu kerana kelas itu dibuat secara <span class='blank-slot'>______</span>.",
+        bmOptions: ["percuma", "terbuka", "ceria", "lucu"],
+        zhOptions: ["免费", "公开", "愉快", "滑稽"]
+      },
+      {
+        id: "19", isGrammar: false, word: "pusat komuniti", syllables: "pu/sat ko/mu/ni/ti",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "社区中心",
+        tip: "pusat 是“中心”，komuniti 音译自英语 Community（社区），居民聚在一起办活动的地方就是“社区中心”！",
+        sentenceHTML: "Penduduk mengadakan aktiviti kemasyarakatan (有关社会的) di <span class='blank-slot'>______</span> yang disediakan.",
+        bmOptions: ["pusat komuniti", "orang kurang upaya", "kraf tangan", "burung nuri"],
+        zhOptions: ["社区中心", "残疾人士", "手工艺品", "鹦鹉"]
+      },
+      {
+        id: "20", isGrammar: false, word: "terbuka", syllables: "ter/bu/ka",
+        kataDasar: "buka", sinonim: null, antonim: "tertutup 闭门/不公开",
+        meaning: "公开",
+        tip: "词根是 buka（打开），门敞开着欢迎所有低年组同学报名参加比赛，terbuka 就是“公开”！",
+        sentenceHTML: "Pertandingan mewarna (填色比赛) itu <span class='blank-slot'>______</span> kepada semua murid tahap satu (低年组).",
+        bmOptions: ["terbuka", "percuma", "ceria", "lucu"],
+        zhOptions: ["公开", "免费", "愉快", "滑稽"],
+        kdOptions: ["buka", "tutup", "masuk", "sertai"]
+      },
+      {
+        id: "21", isGrammar: false, word: "pertanyaan", syllables: "per/ta/nya/an",
+        kataDasar: "tanya", sinonim: "soalan 问题", antonim: "jawapan 答案",
+        meaning: "询问；疑问",
+        tip: "词根是 tanya（问），加上 per-...-an 变成名词，有不明白的地方打电话向老师发问，就是“询问；疑问”！",
+        sentenceHTML: "Murid-murid boleh menghubungi (联络) Cikgu Shida untuk sebarang <span class='blank-slot'>______</span> tentang program itu.",
+        bmOptions: ["pertanyaan", "pendaftaran", "permintaan", "pergerakan"],
+        zhOptions: ["询问；疑问", "登记", "要求", "行动"],
+        kdOptions: ["tanya", "jawab", "soal", "hubungi"]
+      },
+      {
+        id: "22", isGrammar: false, word: "pendaftaran", syllables: "pen/daf/ta/ran",
+        kataDasar: "daftar", sinonim: null, antonim: null,
+        meaning: "登记",
+        tip: "词根是 daftar（报名/注册），参加比赛前先到柜台写下名字报到，pendaftaran 就是“登记”！",
+        sentenceHTML: "Semua peserta perlu mendaftarkan (登记) nama di kaunter (柜台) <span class='blank-slot'>______</span>.",
+        bmOptions: ["pendaftaran", "pertanyaan", "permintaan", "pergerakan"],
+        zhOptions: ["登记", "询问；疑问", "要求", "行动"],
+        kdOptions: ["daftar", "nama", "kaunter", "peserta"]
+      },
+      {
+        id: "23", isGrammar: false, word: "burung nuri", syllables: "bu/rung nu/ri",
+        kataDasar: null, sinonim: null, antonim: null,
+        meaning: "鹦鹉",
+        tip: "burung 是“鸟”，羽毛五颜六色（berwarna-warni）还会模仿人类说话的聪明鸟儿就是“鹦鹉”！",
+        sentenceHTML: "<span class='blank-slot'>______</span> sungguh cantik dan berwarna-warni (五颜六色).",
+        bmOptions: ["Burung nuri", "Kraf tangan", "Silap mata", "Kerja amal"],
+        zhOptions: ["鹦鹉", "手工艺品", "魔术", "慈善工作"]
+      },
+      {
+        id: "24", isGrammar: false, word: "menjayakan", syllables: "men/ja/ya/kan",
+        kataDasar: "jaya", sinonim: "menghasilkan 使有成果", antonim: "menggagalkan 使失败",
+        meaning: "使成功",
+        tip: "词根是 jaya（成功），加上 meN-...-kan，村民同心协力让宴会顺利办成，menjayakan 就是“使成功”！",
+        sentenceHTML: "Penduduk kampung akan bekerjasama untuk <span class='blank-slot'>______</span> majlis (宴会) itu.",
+        bmOptions: ["menjayakan", "memudahkan", "menghiburkan", "menyayangi"],
+        zhOptions: ["使成功", "方便", "娱乐", "疼爱"],
+        kdOptions: ["jaya", "berjaya", "gagal", "hasil"]
+      },
+      {
+        id: "25", isGrammar: false, word: "menyayangi", syllables: "me/nya/ya/ngi",
+        kataDasar: "sayang", sinonim: "mengasihi 喜爱", antonim: "membenci 憎恨",
+        meaning: "疼爱",
+        tip: "词根是 sayang（爱），加上 meN-...-i（这里 s 变成 ny），孝顺并深爱养育我们的父母就是“疼爱”！",
+        sentenceHTML: "Kita hendaklah <span class='blank-slot'>______</span> ibu bapa yang telah membesarkan (养育) kita.",
+        bmOptions: ["menyayangi", "menghadap", "berkenan", "menari"],
+        zhOptions: ["疼爱", "谒见", "乐意", "跳舞"],
+        kdOptions: ["sayang", "kasih", "benci", "cinta"]
+      },
+      {
+        id: "26", isGrammar: false, word: "tugas", syllables: "tu/gas",
+        kataDasar: null, sinonim: "peranan 任务", antonim: null,
+        meaning: "责任",
+        tip: "同义词是 peranan（任务），大扫除时被分配到的清理水沟的工作，就是必须完成的“责任”！",
+        sentenceHTML: "<span class='blank-slot'>______</span> Jun Chong dan Amirul semasa gotong-royong itu ialah membersihkan kawasan longkang (水沟).",
+        bmOptions: ["Tugas", "Hajat", "Wad", "Teater"],
+        zhOptions: ["责任", "愿望", "病房", "戏剧"]
+      },
+      {
+        id: "27", isGrammar: false, word: "teater", syllables: "tea/ter",
+        kataDasar: null, sinonim: "drama pentas 舞台剧", antonim: null,
+        meaning: "戏剧",
+        tip: "teater 音译自英语 Theater，演员在舞台上扮演仙女公主（Puteri Kayangan）的故事表演就是“戏剧”！",
+        sentenceHTML: "Persembahan <span class='blank-slot'>______</span> itu adalah tentang Puteri Kayangan (仙女公主).",
+        bmOptions: ["teater", "kolej", "wad", "badut"],
+        zhOptions: ["戏剧", "学院", "病房", "小丑"]
+      },
+      {
+        id: "28", isGrammar: false, word: "menghadap", syllables: "meng/ha/dap",
+        kataDasar: "hadap", sinonim: "bertemu 进见", antonim: null,
+        meaning: "谒见",
+        tip: "词根是 hadap（面对），在古代宫廷用语中，大臣到皇宫里去拜见国王（Sultan），不能用 jumpa，要用“谒见”（menghadap）！",
+        sentenceHTML: "Bendahara (宰相) meminta Laksamana (海军统帅) <span class='blank-slot'>______</span> Sultan Mahmud di istana (皇宫).",
+        bmOptions: ["menghadap", "berkenan", "menari", "menyayangi"],
+        zhOptions: ["谒见", "乐意", "跳舞", "疼爱"],
+        kdOptions: ["hadap", "temu", "jumpa", "istana"]
+      },
+      {
+        id: "29", isGrammar: false, word: "berkenan", syllables: "ber/ke/nan",
+        kataDasar: "kenan", sinonim: "setuju 同意", antonim: null,
+        meaning: "乐意",
+        tip: "词根是 kenan，在宫廷用语中表示国王（Sultan）非常高兴地答应、同意去探望灾民，berkenan 就是“乐意”！",
+        sentenceHTML: "Sultan Abdullah <span class='blank-slot'>______</span> untuk melawat mangsa tanah runtuh (土崩灾民) esok.",
+        bmOptions: ["berkenan", "menghadap", "menari", "menjayakan"],
+        zhOptions: ["乐意", "谒见", "跳舞", "使成功"],
+        kdOptions: ["kenan", "setuju", "suka", "lawat"]
+      },
+      {
+        id: "30", isGrammar: false, word: "hajat", syllables: "ha/jat",
+        kataDasar: null, sinonim: "hasrat 心愿", antonim: null,
+        meaning: "愿望",
+        tip: "同义词是 hasrat（心愿），心里一直梦想着要开一间餐馆，hajat 就是美好的“愿望”！",
+        sentenceHTML: "Puan Haiza menyatakan (表达) <span class='blank-slot'>______</span>nya untuk membuka kedai makanan kepada suaminya.",
+        bmOptions: ["hajat", "tugas", "wad", "teater"],
+        zhOptions: ["愿望", "责任", "病房", "戏剧"]
+      },
+
+      // --- Fokus Unit (hlm. 13): Kata Ganti Nama Diri Laras Bahasa Istana & Kata Ganti Nama Tunjuk ---
+      {
+        id: "G1", isGrammar: true, word: "Beta", syllables: "Kata Ganti Nama Diri Laras Bahasa Istana",
+        kataDasar: null, sinonim: "Raja / Sultan 自称", antonim: null,
+        meaning: "朕（国王自称）",
+        tip: "课本第13页 Fokus Unit：宫廷人称代词（Laras Bahasa Istana）中，只有国王（Sultan / Raja）说话自称时才可以用 Beta（朕）！",
+        sentenceHTML: "“<span class='blank-slot'>______</span> mahu mangsa banjir menerima bantuan dengan segeranya (立刻),” titah (谕令) Sultan.",
+        bmOptions: ["Beta", "Patik", "Tuanku", "Sana"],
+        zhOptions: ["朕（国王自称）", "臣 / 草民（对国王自称）", "陛下（称呼国王）", "那里（指示代词）"]
+      },
+      {
+        id: "G2", isGrammar: true, word: "Patik", syllables: "Kata Ganti Nama Diri Laras Bahasa Istana",
+        kataDasar: null, sinonim: "Rakyat / Pembesar 自称", antonim: null,
+        meaning: "臣 / 草民（大臣或百姓对国王自称）",
+        tip: "课本第13页 Fokus Unit：大臣（如 Bendahara 宰相）或普通百姓向国王说话自称时，要用 Patik（臣 / 草民），绝不能用 saya 或 aku！",
+        sentenceHTML: "“<span class='blank-slot'>______</span> menjunjung perintah (遵命), tuanku,” sembah (禀告) Bendahara kepada Sultan.",
+        bmOptions: ["Patik", "Beta", "Tuanku", "Sini"],
+        zhOptions: ["臣 / 草民（大臣或百姓对国王自称）", "朕（国王自称）", "陛下（称呼国王）", "这里（指示代词）"]
+      },
+      {
+        id: "G3", isGrammar: true, word: "tuanku", syllables: "Kata Ganti Nama Diri Laras Bahasa Istana",
+        kataDasar: null, sinonim: "Panggilan kepada Sultan 尊称国王", antonim: null,
+        meaning: "陛下（称呼国王）",
+        tip: "课本第13页 Fokus Unit：与国王对话时，称呼对方（国王）必须尊称为 tuanku（陛下），例如 Ampun tuanku（陛下恕罪）！",
+        sentenceHTML: "“Ampun <span class='blank-slot'>______</span>, patik datang menghadap,” kata Laksamana (海军统帅).",
+        bmOptions: ["tuanku", "beta", "patik", "situ"],
+        zhOptions: ["陛下（称呼国王）", "朕（国王自称）", "臣 / 草民（对国王自称）", "那里/那边（指示代词）"]
+      },
+      {
+        id: "G4", isGrammar: true, word: "sana / sini", syllables: "Kata Ganti Nama Tunjuk (指示代词)",
+        kataDasar: null, sinonim: "sana 那里 • sini 这里 • situ 那边", antonim: null,
+        meaning: "那里（指较远的地方）",
+        tip: "课本第13页 Fokus Unit：Kata Ganti Nama Tunjuk（指示代词）用来指明位置：sini（这里，靠近说话者）、situ（那边，不远不近）、sana（那里，较远的地方）！",
+        sentenceHTML: "“Chong Wei, tolong letakkan kotak ini ke <span class='blank-slot'>______</span> (那里，较远的地方),” kata ibu.",
+        bmOptions: ["sana", "sini", "beta", "patik"],
+        zhOptions: ["那里（指较远的地方）", "这里（指靠近自己的地方）", "朕（宫廷代词）", "臣 / 草民（宫廷代词）"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 全局状态管理
+    // =========================================================================
+    let studentName = "";
+    let studentClass = "4M";
+    let currentStageKey = "stage1";
+
+    let activeFlashcards = [];
+    let currentCardIdx = 0;
+    let learnedCardsSet = new Set();
+    let cardLockTimer = null;
+    let cardWaitSeconds = 5;
+
+    // 测验队列 (支持错题重新排入，直到 100% 掌握)
+    let quizQueue = [];
+    let currentQuestionObj = null;
+    let currentStep = 1; // 1: 选国语字填句, 2: 选华语意思, 3: 选 Kata Dasar (若有)
+    let currentQuestionHadMistake = false;
+    let currentQuestionShielded = false;
+
+    let initialTotalQuestions = 0;
+    let masteredCount = 0;
+    let totalAttemptsCount = 0;
+    let consecutivePerfectCount = 0; // 每满 5 题触发 Bonus 技能奖励
+    let scorePoints = 0;
+    let doubleScoreCharges = 0;
+
+    // Bonus 技能背包
+    let bonusInventory = [];
+
+    // 计时器状态
+    let preReadTimer = null;
+    let preReadSeconds = 5;
+    let isPreReadLocked = true;
+    let answerTimer = null;
+    let answerSecondsLeft = 30;
+
+    let reviewLog = [];
+
+    // =========================================================================
+    // 3. Web Audio API 背景音乐 + 倒计时最后 7 秒紧张变奏音效
+    //    (绝不使用 speechSynthesis 朗读句子或答案)
+    // =========================================================================
+    let audioCtx = null;
+    let bgmOn = true;
+    let bgmTension = false;
+    let bgmTimer = null;
+    let melodyPos = 0;
+
+    const CALM_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 659.25, 783.99, 1046.50, 783.99, 587.33, 493.88, 523.25, 0];
+    const TENSION_NOTES = [440.00, 466.16, 440.00, 466.16, 523.25, 554.37, 523.25, 554.37];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleBGM() {
+      initAudio();
+      bgmOn = !bgmOn;
+      const btn = document.getElementById("bgmBtn");
+      const icon = document.getElementById("bgmIcon");
+      const txt = document.getElementById("bgmText");
+
+      if (bgmOn) {
+        icon.textContent = "🎵";
+        txt.textContent = "背景音乐开";
+        btn.classList.replace("bg-gray-200", "bg-amber-100");
+        runBGMLoop();
+      } else {
+        icon.textContent = "🔇";
+        txt.textContent = "背景音乐关";
+        btn.classList.replace("bg-amber-100", "bg-gray-200");
+        clearTimeout(bgmTimer);
+      }
+    }
+
+    function setBGMTension(isUrgent) {
+      if (bgmTension === isUrgent) return;
+      bgmTension = isUrgent;
+      melodyPos = 0;
+      if (bgmOn) {
+        clearTimeout(bgmTimer);
+        runBGMLoop();
+      }
+    }
+
+    function runBGMLoop() {
+      if (!bgmOn) return;
+      try {
+        initAudio();
+        const scale = bgmTension ? TENSION_NOTES : CALM_NOTES;
+        const freq = scale[melodyPos % scale.length];
+        melodyPos++;
+        const interval = bgmTension ? 135 : 340;
+
+        if (freq > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = bgmTension ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          const vol = bgmTension ? 0.058 : 0.036;
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (interval / 1000) * 0.88);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (interval / 1000) * 0.9);
+        }
+        bgmTimer = setTimeout(runBGMLoop, interval);
+      } catch (e) {}
+    }
+
+    function playFeedbackTone(kind) {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === "step_ok" || kind === "apple") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.08);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (kind === "all_ok" || kind === "unlock" || kind === "bonus" || kind === "levelup") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.50, now + 0.24);
+          gain.gain.setValueAtTime(0.17, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.start(now);
+          osc.stop(now + 0.48);
+        } else if (kind === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.34);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. 工具函数与关卡启动
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatChineseParentheses(htmlStr) {
+      return htmlStr.replace(/\(([^()]+)\)/g, `<span class="hint-cn">($1)</span>`);
+    }
+
+    function startStage(stageKey) {
+      currentStageKey = stageKey;
+      const rawName = document.getElementById("studentNameInput").value.trim();
+      studentName = rawName || "四年级小勇士";
+      studentClass = document.getElementById("studentClassInput").value;
+
+      if (stageKey === "stage1") {
+        // #1 - #15 (index 0..14)
+        activeFlashcards = UNIT3_BM_DATA.slice(0, 15);
+      } else if (stageKey === "stage2") {
+        // #16 - #30 + Kata Ganti Nama (index 15..33)
+        activeFlashcards = UNIT3_BM_DATA.slice(15);
+      } else if (stageKey === "quick") {
+        // 10 生字 + 2 语法 = 12 题 (确保答满 10 题触发 30 秒贪吃蛇小游戏！)
+        const vocabPool = UNIT3_BM_DATA.filter(x => !x.isGrammar);
+        const gramPool = UNIT3_BM_DATA.filter(x => x.isGrammar);
+        activeFlashcards = [...shuffleArray(vocabPool).slice(0, 10), ...shuffleArray(gramPool).slice(0, 2)];
+      } else {
+        // 全单元 34 张卡
+        activeFlashcards = [...UNIT3_BM_DATA];
+      }
+
+      initAudio();
+      if (bgmOn) {
+        clearTimeout(bgmTimer);
+        runBGMLoop();
+      }
+
+      // 重置状态
+      currentCardIdx = 0;
+      learnedCardsSet.clear();
+      quizQueue = [];
+      masteredCount = 0;
+      totalAttemptsCount = 0;
+      consecutivePerfectCount = 0;
+      scorePoints = 0;
+      doubleScoreCharges = 0;
+      bonusInventory = [];
+      reviewLog = [];
+
+      updateScoreAndBonusUI();
+
+      document.getElementById("menuScreen").classList.add("hidden");
+      document.getElementById("bonusModal").classList.add("hidden");
+      document.getElementById("snakeGameModal").classList.add("hidden");
+      document.getElementById("summaryModal").classList.add("hidden");
+      document.getElementById("gameWorkspace").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+
+      // 严格锁定右侧测验区
+      const lockCover = document.getElementById("quizLockCover");
+      lockCover.classList.remove("hidden", "opacity-0", "pointer-events-none");
+      document.getElementById("lockTotalCardsText").textContent = activeFlashcards.length;
+      document.getElementById("fcUnlockedHint").classList.add("hidden");
+
+      updateFlashcardProgressUI();
+      renderFlashcard(0);
+    }
+
+    function returnToMenu() {
+      clearInterval(cardLockTimer);
+      clearInterval(preReadTimer);
+      clearInterval(answerTimer);
+      stopSnakeMiniGame();
+      setBGMTension(false);
+      document.getElementById("gameWorkspace").classList.add("hidden");
+      document.getElementById("bonusModal").classList.add("hidden");
+      document.getElementById("snakeGameModal").classList.add("hidden");
+      document.getElementById("summaryModal").classList.add("hidden");
+      document.getElementById("homeBtn").classList.add("hidden");
+      document.getElementById("menuScreen").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 5. 左侧 Flashcard 逻辑 (每张强制 5 秒学习，不朗读)
+    // =========================================================================
+    function renderFlashcard(idx) {
+      const item = activeFlashcards[idx];
+      const total = activeFlashcards.length;
+
+      document.getElementById("fcCounterBadge").textContent = `${idx + 1} / ${total}`;
+      document.getElementById("fcNumTag").textContent = `#${item.id}`;
+      document.getElementById("fcMainTerm").textContent = item.word;
+      document.getElementById("fcSyllables").textContent = item.isGrammar ? item.syllables : `音节划分：(${item.syllables})`;
+      document.getElementById("fcChineseMeaning").textContent = item.meaning;
+      document.getElementById("fcMemoryTip").textContent = item.tip;
+
+      const cardBox = document.getElementById("flashcardCard");
+      const typeTag = document.getElementById("fcTypeTag");
+      const tipHeader = document.getElementById("fcTipHeader");
+
+      if (item.isGrammar) {
+        cardBox.classList.add("is-grammar");
+        typeTag.textContent = "👑 Fokus Unit 语法";
+        typeTag.className = "bg-purple-600 text-white text-xs font-black px-2.5 py-1 rounded-lg";
+        tipHeader.textContent = "语法与记忆秘诀 (Tips)：";
+      } else {
+        cardBox.classList.remove("is-grammar");
+        typeTag.textContent = item.id === "12" ? "💬 Simpulan Bahasa 熟语" : "📖 Kosa Kata 生词";
+        typeTag.className = "bg-white/90 border border-amber-300 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-lg";
+        tipHeader.textContent = "记忆华语意思小妙招 (Cara Mengingat)：";
+      }
+
+      // 渲染 Kata Dasar / Sinonim / Antonim 标签
+      const tagsRow = document.getElementById("fcTagsRow");
+      tagsRow.innerHTML = "";
+      if (item.kataDasar) {
+        tagsRow.innerHTML += `<span class="bg-purple-100 border border-purple-300 text-purple-900 text-xs font-black px-2.5 py-0.5 rounded-lg">🌱 Kata Dasar: ${item.kataDasar}</span>`;
+      } else if (!item.isGrammar) {
+        tagsRow.innerHTML += `<span class="bg-gray-100 border border-gray-300 text-gray-600 text-xs font-bold px-2.5 py-0.5 rounded-lg">🌱 Kata Dasar: 无 (原形词)</span>`;
+      }
+      if (item.sinonim) {
+        tagsRow.innerHTML += `<span class="bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold px-2.5 py-0.5 rounded-lg">🟰 Sinonim: ${item.sinonim}</span>`;
+      }
+      if (item.antonim) {
+        tagsRow.innerHTML += `<span class="bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold px-2.5 py-0.5 rounded-lg">↔️ Antonim: ${item.antonim}</span>`;
+      }
+
+      const answerHighlight = item.bmOptions[0];
+      const completedSentence = item.sentenceHTML.replace(
+        "<span class='blank-slot'>______</span>",
+        `<span class="text-sky-700 underline decoration-wavy font-black px-1">${answerHighlight}</span>`
+      );
+      document.getElementById("fcSentence").innerHTML = formatChineseParentheses(completedSentence);
+
+      document.getElementById("fcPrevBtn").disabled = (idx === 0);
+
+      // 5 秒强制学习倒计时
+      clearInterval(cardLockTimer);
+      const nextBtn = document.getElementById("fcNextBtn");
+      const nextLabel = document.getElementById("fcNextLabel");
+
+      if (learnedCardsSet.has(idx)) {
+        nextBtn.disabled = false;
+        nextLabel.textContent = (idx === total - 1) ? "✅ 全部看完！解锁右边测验" : "下一张 ➡️";
+      } else {
+        cardWaitSeconds = 5;
+        nextBtn.disabled = true;
+        nextLabel.textContent = `⏳ 请仔细学习 (${cardWaitSeconds}s)`;
+
+        cardLockTimer = setInterval(() => {
+          cardWaitSeconds--;
+          nextLabel.textContent = `⏳ 请仔细学习 (${cardWaitSeconds}s)`;
+          if (cardWaitSeconds <= 0) {
+            clearInterval(cardLockTimer);
+            learnedCardsSet.add(idx);
+            updateFlashcardProgressUI();
+            nextBtn.disabled = false;
+            nextLabel.textContent = (idx === total - 1) ? "✅ 全部看完！解锁右边测验" : "下一张 ➡️";
+          }
+        }, 1000);
+      }
+    }
+
+    function prevFlashcard() {
+      if (currentCardIdx > 0) {
+        currentCardIdx--;
+        renderFlashcard(currentCardIdx);
+      }
+    }
+
+    function nextFlashcard() {
+      if (!learnedCardsSet.has(currentCardIdx)) return;
+      if (currentCardIdx < activeFlashcards.length - 1) {
+        currentCardIdx++;
+        renderFlashcard(currentCardIdx);
+      } else {
+        unlockRightQuizAndStart();
+      }
+    }
+
+    function updateFlashcardProgressUI() {
+      const done = learnedCardsSet.size;
+      const total = activeFlashcards.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("fcProgressBar").style.width = `${pct}%`;
+      document.getElementById("lockProgressText").textContent = `${done} / ${total}`;
+    }
+
+    function unlockRightQuizAndStart() {
+      const cover = document.getElementById("quizLockCover");
+      if (!cover.classList.contains("hidden")) {
+        playFeedbackTone("unlock");
+        cover.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => cover.classList.add("hidden"), 350);
+        document.getElementById("fcUnlockedHint").classList.remove("hidden");
+
+        quizQueue = shuffleArray(activeFlashcards).map(item => ({
+          data: item,
+          isRetry: false
+        }));
+        initialTotalQuestions = quizQueue.length;
+        masteredCount = 0;
+
+        document.getElementById("totalGoalText").textContent = initialTotalQuestions;
+        updateMasteryProgressUI();
+        loadNextQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 6. 右侧 Quiz 三步闭环逻辑 + 5秒读题锁 + 30秒计时 + 100%掌握 + Bonus + 贪吃蛇
+    // =========================================================================
+    function updateMasteryProgressUI() {
+      document.getElementById("masteredCountText").textContent = masteredCount;
+      const retryPending = quizQueue.filter(q => q.isRetry).length;
+      const badge = document.getElementById("requeueBadge");
+      if (retryPending > 0) {
+        badge.classList.remove("hidden");
+        document.getElementById("requeueCountText").textContent = retryPending;
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      // 更新距离下一次 30 秒贪吃蛇小游戏的剩余题数
+      const remToSnake = 10 - (totalAttemptsCount % 10);
+      document.getElementById("snakeCountdownText").textContent = remToSnake;
+    }
+
+    function loadNextQuizQuestion() {
+      clearInterval(preReadTimer);
+      clearInterval(answerTimer);
+      setBGMTension(false);
+      document.getElementById("quizPanel").classList.remove("tension-border");
+
+      if (quizQueue.length === 0) {
+        showFinalSummary();
+        return;
+      }
+
+      currentQuestionObj = quizQueue.shift();
+      const item = currentQuestionObj.data;
+
+      currentStep = 1;
+      currentQuestionHadMistake = false;
+      currentQuestionShielded = false;
+      isPreReadLocked = true;
+
+      updateMasteryProgressUI();
+
+      // 显示是否为错题重练
+      const flagBadge = document.getElementById("mistakeFlagBadge");
+      if (currentQuestionObj.isRetry) {
+        flagBadge.classList.remove("hidden");
+        flagBadge.textContent = "🔁 错题重练挑战（本次全对即可消除错题）";
+      } else {
+        flagBadge.classList.add("hidden");
+      }
+
+      // 设置三步胶囊状态（根据是否有 Kata Dasar 动态更新第 3 步标签）
+      setStepPillsUI(1, Boolean(item.kataDasar));
+
+      document.getElementById("promptHelperNote").textContent = item.isGrammar
+        ? "👑 Fokus Unit 语法填空（括弧内为华语提示）："
+        : "💡 括弧内为较难国语字的华语意思，协助你理解句子（不朗读答案）：";
+      document.getElementById("quizQuestionBox").innerHTML = formatChineseParentheses(item.sentenceHTML);
+
+      // 渲染第一步国语选项并锁定 5 秒
+      renderQuizOptions(shuffleArray(item.bmOptions), "bm");
+      setOptionsDisabled(true);
+
+      start5SecPreReadLock();
+    }
+
+    function start5SecPreReadLock() {
+      clearInterval(preReadTimer);
+      preReadSeconds = 5;
+      isPreReadLocked = true;
+
+      const banner = document.getElementById("readWaitBanner");
+      const bannerTxt = document.getElementById("readWaitText");
+      banner.className = "bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2 mb-3 text-center";
+      bannerTxt.className = "text-xs sm:text-sm font-black text-amber-900";
+      bannerTxt.textContent = `⏳ 作答前请先仔细静默阅读句子和括弧华语提示（${preReadSeconds} 秒后解锁选项）...`;
+
+      document.getElementById("timerPhaseLabel").textContent = "👀 5秒读题准备...";
+      document.getElementById("timerPhaseLabel").className = "text-amber-700 font-black";
+      document.getElementById("timerValueText").textContent = `${preReadSeconds}s`;
+      document.getElementById("timerValueText").className = "text-sm sm:text-base text-amber-800 font-black";
+      document.getElementById("timerProgressBar").style.width = "100%";
+      document.getElementById("timerProgressBar").className = "h-full bg-amber-500 rounded-full transition-all duration-200";
+
+      document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-bold text-amber-700">请先认真读懂完整句子，5 秒后立即开启 30 秒作答时间 📖</span>`;
+
+      preReadTimer = setInterval(() => {
+        preReadSeconds--;
+        if (preReadSeconds > 0) {
+          bannerTxt.textContent = `⏳ 作答前请先仔细静默阅读句子和括弧华语提示（${preReadSeconds} 秒后解锁选项）...`;
+          document.getElementById("timerValueText").textContent = `${preReadSeconds}s`;
+          document.getElementById("timerProgressBar").style.width = `${(preReadSeconds / 5) * 100}%`;
+        } else {
+          clearInterval(preReadTimer);
+          isPreReadLocked = false;
+          setOptionsDisabled(false);
+
+          const hasKD = Boolean(currentQuestionObj.data.kataDasar);
+          banner.className = "bg-emerald-50 border-2 border-emerald-300 rounded-2xl px-4 py-2 mb-3 text-center";
+          bannerTxt.className = "text-xs sm:text-sm font-black text-emerald-800";
+          bannerTxt.textContent = hasKD
+            ? "✅ 选项已解锁！请在 30 秒内完成 3 步（填国语 ➔ 选华语 ➔ 选 Kata Dasar）！"
+            : "✅ 选项已解锁！请在 30 秒内完成 2 步（填国语 ➔ 选华语意思）！";
+
+          document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-sky-700">第 1 步：请选出正确的国语字填入句子空格！</span>`;
+          start30SecAnswerCountdown();
+        }
+      }, 1000);
+    }
+
+    function start30SecAnswerCountdown() {
+      clearInterval(answerTimer);
+      answerSecondsLeft = 30;
+      updateAnswerCountdownUI(30);
+
+      answerTimer = setInterval(() => {
+        answerSecondsLeft--;
+        updateAnswerCountdownUI(answerSecondsLeft);
+
+        // 最后 7 秒：音乐切换紧张节奏 + 红色呼吸框
+        if (answerSecondsLeft <= 7 && answerSecondsLeft > 0) {
+          setBGMTension(true);
+          document.getElementById("quizPanel").classList.add("tension-border");
+        } else {
+          setBGMTension(false);
+          document.getElementById("quizPanel").classList.remove("tension-border");
+        }
+
+        if (answerSecondsLeft <= 0) {
+          clearInterval(answerTimer);
+          setBGMTension(false);
+          document.getElementById("quizPanel").classList.remove("tension-border");
+          handleTimeUp();
+        }
+      }, 1000);
+    }
+
+    function updateAnswerCountdownUI(sec) {
+      const displaySec = Math.max(0, sec);
+      const pct = Math.min(100, (displaySec / 30) * 100);
+      const bar = document.getElementById("timerProgressBar");
+      const valTxt = document.getElementById("timerValueText");
+      const phaseTxt = document.getElementById("timerPhaseLabel");
+
+      bar.style.width = `${pct}%`;
+      valTxt.textContent = `${displaySec}s`;
+
+      if (displaySec <= 7) {
+        bar.className = "h-full bg-rose-600 rounded-full transition-all duration-200";
+        valTxt.className = "text-sm sm:text-base text-rose-600 font-black animate-ping";
+        phaseTxt.textContent = "🚨 倒计时快结束啦！快选！";
+        phaseTxt.className = "text-rose-600 font-black";
+      } else if (displaySec <= 15) {
+        bar.className = "h-full bg-amber-500 rounded-full transition-all duration-200";
+        valTxt.className = "text-sm sm:text-base text-amber-700 font-black";
+        phaseTxt.textContent = "⏳ 抓紧时间作答...";
+        phaseTxt.className = "text-amber-700 font-black";
+      } else {
+        bar.className = "h-full bg-emerald-500 rounded-full transition-all duration-200";
+        valTxt.className = "text-sm sm:text-base text-emerald-700 font-black";
+        phaseTxt.textContent = "⏱️ 30秒作答倒计时";
+        phaseTxt.className = "text-emerald-700 font-black";
+      }
+    }
+
+    function handleTimeUp() {
+      const item = currentQuestionObj.data;
+      const correctBm = item.bmOptions[0];
+      currentQuestionHadMistake = true;
+      playFeedbackTone("wrong");
+      setOptionsDisabled(true);
+
+      document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-rose-600 animate-shake">⏰ 超过 30 秒未完成！正解：${correctBm} (${item.meaning}) — 已排入稍后重练队列</span>`;
+
+      totalAttemptsCount++;
+      consecutivePerfectCount = 0;
+      updateScoreAndBonusUI();
+
+      quizQueue.push({ data: item, isRetry: true });
+      updateMasteryProgressUI();
+
+      reviewLog.push({
+        term: correctBm,
+        meaning: item.meaning,
+        kataDasar: item.kataDasar,
+        mastered: false,
+        note: "超时未完成，已排入重练"
+      });
+
+      setTimeout(() => checkPostQuestionEvents(false), 1400);
+    }
+
+    function setStepPillsUI(step, hasKataDasar) {
+      const p1 = document.getElementById("pillStep1");
+      const p2 = document.getElementById("pillStep2");
+      const p3 = document.getElementById("pillStep3");
+
+      const baseInactive = "px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gray-200 text-gray-500";
+      const baseActive = "px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-sky-600 text-white shadow-sm animate-pop";
+      const baseDone = "px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-emerald-500 text-white";
+
+      p1.className = step === 1 ? baseActive : baseDone;
+      p2.className = step === 2 ? baseActive : (step > 2 ? baseDone : baseInactive);
+
+      if (hasKataDasar) {
+        p3.textContent = "3️⃣ 选出 Kata Dasar";
+        p3.className = step === 3 ? baseActive : baseInactive;
+      } else {
+        p3.textContent = "3️⃣ 本词无 Kata Dasar";
+        p3.className = "px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-400 line-through";
+      }
+    }
+
+    function setOptionsDisabled(disabled) {
+      document.querySelectorAll("#quizOptionsGrid button").forEach(btn => {
+        if (!btn.dataset.eliminated) {
+          btn.disabled = disabled;
+        }
+      });
+    }
+
+    function renderQuizOptions(optionsList, stepKind) {
+      const grid = document.getElementById("quizOptionsGrid");
+      grid.innerHTML = "";
+      const tags = ["A", "B", "C", "D"];
+      const badgeColor = stepKind === "bm" ? "bg-sky-600" : (stepKind === "zh" ? "bg-rose-500" : "bg-purple-600");
+
+      const item = currentQuestionObj.data;
+      const correctAnswerForStep = stepKind === "bm"
+        ? item.bmOptions[0]
+        : (stepKind === "zh" ? item.meaning : item.kataDasar);
+
+      optionsList.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-3d option-btn p-3 sm:p-3.5 rounded-2xl text-left font-black text-sm sm:text-base flex items-center gap-2.5";
+        btn.dataset.value = optText;
+        btn.dataset.isCorrect = (optText.toLowerCase() === correctAnswerForStep.toLowerCase()) ? "true" : "false";
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl ${badgeColor} text-white flex items-center justify-center text-xs font-black shrink-0">
+            ${tags[idx]}
+          </span>
+          <span class="leading-snug">${optText}</span>
+        `;
+        btn.onclick = () => onOptionClicked(optText);
+        grid.appendChild(btn);
+      });
+    }
+
+    function markQuestionMistake() {
+      if (!currentQuestionHadMistake && !currentQuestionShielded) {
+        currentQuestionHadMistake = true;
+        const flagBadge = document.getElementById("mistakeFlagBadge");
+        flagBadge.classList.remove("hidden");
+        flagBadge.textContent = "⚠️ 本题出现失误，请继续完成剩余步骤，稍后将重新出现直到100%掌握";
+      }
+    }
+
+    function onOptionClicked(selectedVal) {
+      if (isPreReadLocked) return;
+      const item = currentQuestionObj.data;
+      const correctBm = item.bmOptions[0];
+      const hasKD = Boolean(item.kataDasar);
+
+      if (currentStep === 1) {
+        // 第 1 步：选国语字填入句子
+        const isRight = (selectedVal.toLowerCase() === correctBm.toLowerCase());
+        const slot = document.querySelector("#quizQuestionBox .blank-slot");
+
+        if (isRight) {
+          playFeedbackTone("step_ok");
+          if (slot) {
+            slot.textContent = correctBm;
+            slot.classList.add("filled-right");
+          }
+          document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-emerald-700">✅ 第 1 步填词正确！现在进入第 2 步：选出 "${correctBm}" 的华语意思！</span>`;
+        } else {
+          playFeedbackTone("wrong");
+          markQuestionMistake();
+          if (slot) {
+            slot.innerHTML = `<span class="line-through opacity-75 mr-1">${selectedVal}</span> ➔ ${correctBm}`;
+            slot.classList.add("filled-wrong");
+          }
+          document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-rose-700 animate-shake">❌ 填词错误（正解是 "${correctBm}"）！请继续完成第 2 步：选出 "${correctBm}" 的华语意思！</span>`;
+        }
+
+        // 进入第 2 步：选华语意思
+        currentStep = 2;
+        setStepPillsUI(2, hasKD);
+        renderQuizOptions(shuffleArray(item.zhOptions), "zh");
+
+      } else if (currentStep === 2) {
+        // 第 2 步：选华语意思
+        const isRight = (selectedVal === item.meaning);
+
+        if (isRight) {
+          playFeedbackTone("step_ok");
+        } else {
+          playFeedbackTone("wrong");
+          markQuestionMistake();
+        }
+
+        if (hasKD) {
+          // 若有 Kata Dasar，进入第 3 步
+          currentStep = 3;
+          setStepPillsUI(3, true);
+          document.getElementById("quizFeedbackArea").innerHTML = isRight
+            ? `<span class="text-xs sm:text-sm font-black text-emerald-700">✅ 华语意思正确！第 3 步：请选出 "${correctBm}" 的 Kata Dasar (词根)！</span>`
+            : `<span class="text-xs sm:text-sm font-black text-rose-700 animate-shake">❌ 华语意思误选（正解：${item.meaning}）！请继续第 3 步：选出 "${correctBm}" 的 Kata Dasar！</span>`;
+
+          renderQuizOptions(shuffleArray(item.kdOptions), "kd");
+        } else {
+          // 若无 Kata Dasar，直接结束本题结算
+          finalizeQuestion();
+        }
+
+      } else if (currentStep === 3) {
+        // 第 3 步：选 Kata Dasar
+        const isRight = (selectedVal.toLowerCase() === item.kataDasar.toLowerCase());
+        if (!isRight) {
+          playFeedbackTone("wrong");
+          markQuestionMistake();
+        }
+        finalizeQuestion();
+      }
+    }
+
+    function finalizeQuestion() {
+      clearInterval(answerTimer);
+      setBGMTension(false);
+      document.getElementById("quizPanel").classList.remove("tension-border");
+      setOptionsDisabled(true);
+
+      const item = currentQuestionObj.data;
+      const correctBm = item.bmOptions[0];
+      totalAttemptsCount++;
+
+      const completelyClean = !currentQuestionHadMistake;
+
+      if (completelyClean) {
+        playFeedbackTone("all_ok");
+        masteredCount++;
+        consecutivePerfectCount++;
+
+        let earned = 10;
+        if (doubleScoreCharges > 0) {
+          earned = 20;
+          doubleScoreCharges--;
+        }
+        scorePoints += earned;
+
+        const kdText = item.kataDasar ? ` • Kata Dasar: ${item.kataDasar}` : "";
+        document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-sm sm:text-base font-black text-emerald-600 animate-pop">🌟 全部步骤一次全对！+${earned} 分 (${correctBm} = ${item.meaning}${kdText})</span>`;
+
+        reviewLog.push({
+          term: correctBm,
+          meaning: item.meaning,
+          kataDasar: item.kataDasar,
+          mastered: true,
+          note: `完全掌握 (+${earned}分)`
+        });
+      } else {
+        // 本题有错：重新排入队列后面（插入在接下来的 2-4 题之后），确保 100% 掌握
+        consecutivePerfectCount = 0;
+
+        const insertPos = Math.min(quizQueue.length, Math.floor(Math.random() * 3) + 2);
+        quizQueue.splice(insertPos, 0, { data: item, isRetry: true });
+
+        const kdHint = item.kataDasar ? ` | Kata Dasar: ${item.kataDasar}` : "";
+        document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-rose-600 animate-shake">🔁 本题未达到全对（正解：${correctBm} = ${item.meaning}${kdHint}），已重新排入队列！</span>`;
+
+        reviewLog.push({
+          term: correctBm,
+          meaning: item.meaning,
+          kataDasar: item.kataDasar,
+          mastered: false,
+          note: `曾出现失误，已排入稍后重练`
+        });
+      }
+
+      updateMasteryProgressUI();
+      updateScoreAndBonusUI();
+
+      setTimeout(() => checkPostQuestionEvents(completelyClean), 1300);
+    }
+
+    // 检查每 5 题 Bonus 技能奖励 与 每 10 题 30 秒 3 关加速贪吃蛇小游戏
+    let pendingBonusAfterSnake = false;
+
+    function checkPostQuestionEvents(wasClean) {
+      const hit5Bonus = wasClean && consecutivePerfectCount > 0 && (consecutivePerfectCount % 5 === 0) && quizQueue.length > 0;
+      const hit10Snake = (totalAttemptsCount > 0) && (totalAttemptsCount % 10 === 0) && quizQueue.length > 0;
+
+      if (hit10Snake) {
+        pendingBonusAfterSnake = hit5Bonus;
+        launchSnakeMiniGame();
+      } else if (hit5Bonus) {
+        playFeedbackTone("bonus");
+        document.getElementById("bonusModal").classList.remove("hidden");
+      } else {
+        loadNextQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 7. 每答对 5 题 Bonus 技能奖励与背包使用逻辑
+    // =========================================================================
+    function claimBonusSkill(skillType) {
+      const skillMeta = {
+        time: { type: "time", icon: "⏰", label: "+15秒延时" },
+        hint: { type: "hint", icon: "💡", label: "排除2错项" },
+        double: { type: "double", icon: "✨", label: "2x双倍积分" },
+        shield: { type: "shield", icon: "🔄", label: "错题护盾" }
+      };
+      const chosen = skillMeta[skillType];
+      bonusInventory.push({
+        id: Date.now() + Math.random(),
+        ...chosen
+      });
+
+      document.getElementById("bonusModal").classList.add("hidden");
+      updateScoreAndBonusUI();
+      loadNextQuizQuestion();
+    }
+
+    function useBonusSkill(skillId) {
+      const idx = bonusInventory.findIndex(s => s.id === skillId);
+      if (idx === -1) return;
+      const skill = bonusInventory[idx];
+
+      if (skill.type === "time") {
+        if (isPreReadLocked) {
+          showToastInFeedback("⚠️ 请等 5 秒读题锁结束进入 30 秒倒计时后再使用延时卡！");
+          return;
+        }
+        answerSecondsLeft += 15;
+        updateAnswerCountdownUI(answerSecondsLeft);
+        if (answerSecondsLeft > 7) {
+          setBGMTension(false);
+          document.getElementById("quizPanel").classList.remove("tension-border");
+        }
+        playFeedbackTone("bonus");
+        showToastInFeedback("⏰ 使用成功！作答时间已延长 +15 秒！");
+      } else if (skill.type === "hint") {
+        if (isPreReadLocked) {
+          showToastInFeedback("⚠️ 请等选项解锁后再使用智能提示卡！");
+          return;
+        }
+        const wrongBtns = Array.from(document.querySelectorAll("#quizOptionsGrid button")).filter(
+          b => b.dataset.isCorrect === "false" && !b.dataset.eliminated
+        );
+        if (wrongBtns.length === 0) {
+          showToastInFeedback("💡 当前步骤已没有可排除的错误选项啦！");
+          return;
+        }
+        shuffleArray(wrongBtns).slice(0, 2).forEach(b => {
+          b.dataset.eliminated = "true";
+          b.disabled = true;
+          b.classList.add("opacity-30", "line-through");
+        });
+        playFeedbackTone("bonus");
+        showToastInFeedback("💡 智能提示卡生效！已帮你排除 2 个错误选项！");
+      } else if (skill.type === "double") {
+        doubleScoreCharges += 3;
+        playFeedbackTone("bonus");
+        showToastInFeedback("✨ 分数翻倍卡激活！接下来 3 道全对题目将获得双倍积分！");
+      } else if (skill.type === "shield") {
+        if (currentQuestionHadMistake) {
+          currentQuestionHadMistake = false;
+          currentQuestionShielded = true;
+          document.getElementById("mistakeFlagBadge").textContent = "🛡️ 错题护盾已生效！本题失误已豁免！";
+          document.getElementById("mistakeFlagBadge").className = "bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-black px-2 py-0.5 rounded-lg";
+          playFeedbackTone("bonus");
+          showToastInFeedback("🔄 错题护盾使用成功！当前题目的失误已被完美豁免！");
+        } else {
+          const retryIdx = quizQueue.findIndex(q => q.isRetry);
+          if (retryIdx !== -1) {
+            const removed = quizQueue.splice(retryIdx, 1)[0];
+            masteredCount++;
+            updateMasteryProgressUI();
+            playFeedbackTone("bonus");
+            showToastInFeedback(`🔄 错题护盾使用成功！已直接攻克重练错题 "${removed.data.bmOptions[0]}"！`);
+          } else {
+            currentQuestionShielded = true;
+            playFeedbackTone("bonus");
+            showToastInFeedback("🛡️ 护盾已开启！本题若不小心答错将自动免疫重练！");
+          }
+        }
+      }
+
+      bonusInventory.splice(idx, 1);
+      updateScoreAndBonusUI();
+    }
+
+    function showToastInFeedback(msg) {
+      document.getElementById("quizFeedbackArea").innerHTML = `<span class="text-xs sm:text-sm font-black text-indigo-700 animate-pop">${msg}</span>`;
+    }
+
+    function updateScoreAndBonusUI() {
+      document.getElementById("scorePointsText").textContent = scorePoints;
+      const modStreak = consecutivePerfectCount % 5;
+      document.getElementById("streakCountText").textContent = (consecutivePerfectCount > 0 && modStreak === 0) ? 5 : modStreak;
+
+      const dblBadge = document.getElementById("doubleScoreIndicator");
+      if (doubleScoreCharges > 0) {
+        dblBadge.classList.remove("hidden");
+        document.getElementById("doubleChargesLeft").textContent = doubleScoreCharges;
+      } else {
+        dblBadge.classList.add("hidden");
+      }
+
+      const bar = document.getElementById("bonusInventoryBar");
+      bar.innerHTML = "";
+      if (bonusInventory.length === 0) {
+        bar.innerHTML = `<span class="text-xs font-bold text-gray-400 italic">暂无技能，全对 5 题即可抽取！</span>`;
+      } else {
+        bonusInventory.forEach(skill => {
+          const btn = document.createElement("button");
+          btn.className = "btn-3d bg-white hover:bg-amber-100 border-2 border-amber-400 shadow-[0_2px_0_#D97706] text-amber-950 text-xs font-black px-2.5 py-1 rounded-xl flex items-center gap-1 animate-pop";
+          btn.innerHTML = `<span>${skill.icon}</span><span>${skill.label}</span>`;
+          btn.onclick = () => useBonusSkill(skill.id);
+          bar.appendChild(btn);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. 每完成 10 题：30 秒贪吃蛇小游戏 (吃 5 个升一关，最多 3 关，越跑越快，总计不超过 30 秒)
+    // =========================================================================
+    const SNAKE_GRID_SIZE = 20;
+    const SNAKE_COLS = 18; // 360 / 20
+    const SNAKE_ROWS = 14; // 280 / 20
+    // 三关速度间隔（毫秒）：第1关 185ms -> 第2关 125ms -> 第3关 82ms（明显逐关加速）
+    const SNAKE_LEVEL_SPEEDS = [185, 125, 82];
+
+    let snakeMoveInterval = null;
+    let snakeTotalClockInterval = null;
+    let snakeTimeLeft = 30;
+    let snakeLevel = 1;
+    let snakeApplesInLevel = 0;
+    let snakeTotalEarnedPts = 0;
+
+    let snakeBody = [];
+    let snakeDir = { x: 1, y: 0 };
+    let snakeNextDir = { x: 1, y: 0 };
+    let snakeApple = { x: 12, y: 7 };
+
+    function changeSnakeDir(dx, dy) {
+      if (document.getElementById("snakeGameModal").classList.contains("hidden")) return;
+      // 防止 180 度直接掉头撞自己
+      if (dx !== 0 && snakeDir.x === -dx) return;
+      if (dy !== 0 && snakeDir.y === -dy) return;
+      snakeNextDir = { x: dx, y: dy };
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("snakeGameModal").classList.contains("hidden")) return;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+        e.preventDefault();
+        changeSnakeDir(0, -1);
+      } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        changeSnakeDir(0, 1);
+      } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        e.preventDefault();
+        changeSnakeDir(-1, 0);
+      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        e.preventDefault();
+        changeSnakeDir(1, 0);
+      }
+    });
+
+    function resetSnakePositionForLevel() {
+      snakeBody = [
+        { x: 6, y: 7 },
+        { x: 5, y: 7 },
+        { x: 4, y: 7 }
+      ];
+      snakeDir = { x: 1, y: 0 };
+      snakeNextDir = { x: 1, y: 0 };
+      spawnSnakeApple();
+    }
+
+    function spawnSnakeApple() {
+      let valid = false;
+      while (!valid) {
+        const rx = Math.floor(Math.random() * SNAKE_COLS);
+        const ry = Math.floor(Math.random() * SNAKE_ROWS);
+        valid = !snakeBody.some(seg => seg.x === rx && seg.y === ry);
+        if (valid) {
+          snakeApple = { x: rx, y: ry };
+        }
+      }
+    }
+
+    function launchSnakeMiniGame() {
+      playFeedbackTone("bonus");
+      const modal = document.getElementById("snakeGameModal");
+      const card = document.getElementById("snakeModalCard");
+      modal.classList.remove("hidden");
+      card.classList.remove("tension-border");
+
+      // 重置 30 秒总计时与 3 关状态
+      snakeTimeLeft = 30;
+      snakeLevel = 1;
+      snakeApplesInLevel = 0;
+      snakeTotalEarnedPts = 0;
+
+      updateSnakeHUD();
+      resetSnakePositionForLevel();
+      drawSnakeBoard();
+
+      // 支持在画布上滑动切换方向
+      const canvas = document.getElementById("snakeCanvas");
+      let touchStartX = 0;
+      let touchStartY = 0;
+      canvas.ontouchstart = (e) => {
+        if (e.touches && e.touches.length > 0) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      };
+      canvas.ontouchend = (e) => {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 16) {
+            changeSnakeDir(dx > 0 ? 1 : -1, 0);
+          } else if (Math.abs(dy) > 16) {
+            changeSnakeDir(0, dy > 0 ? 1 : -1);
+          }
+        }
+      };
+
+      startSnakeSpeedTicker();
+
+      // 三关总计严格不超过 30 秒的全局倒计时
+      clearInterval(snakeTotalClockInterval);
+      snakeTotalClockInterval = setInterval(() => {
+        snakeTimeLeft--;
+        updateSnakeHUD();
+
+        // 最后 7 秒音乐变紧张
+        if (snakeTimeLeft <= 7 && snakeTimeLeft > 0) {
+          setBGMTension(true);
+          card.classList.add("tension-border");
+        } else {
+          setBGMTension(false);
+          card.classList.remove("tension-border");
+        }
+
+        if (snakeTimeLeft <= 0) {
+          finishSnakeMiniGame("⏰ 30 秒时间到！");
+        }
+      }, 1000);
+    }
+
+    function startSnakeSpeedTicker() {
+      clearInterval(snakeMoveInterval);
+      const speedMs = SNAKE_LEVEL_SPEEDS[snakeLevel - 1] || 82;
+      snakeMoveInterval = setInterval(stepSnakeTick, speedMs);
+    }
+
+    function stepSnakeTick() {
+      snakeDir = { ...snakeNextDir };
+      const head = {
+        x: snakeBody[0].x + snakeDir.x,
+        y: snakeBody[0].y + snakeDir.y
+      };
+
+      // 撞墙或撞到自己身体 -> 温柔重置当前关蛇身位置（不中断 30 秒计时，保护小学生游玩体验）
+      const hitWall = head.x < 0 || head.x >= SNAKE_COLS || head.y < 0 || head.y >= SNAKE_ROWS;
+      const hitSelf = snakeBody.some(seg => seg.x === head.x && seg.y === head.y);
+
+      if (hitWall || hitSelf) {
+        playFeedbackTone("wrong");
+        document.getElementById("snakeStatusBanner").innerHTML = `<span class="text-rose-600 font-black">💥 哎呀撞到了！第 ${snakeLevel} 关重新出发，继续吃苹果！</span>`;
+        resetSnakePositionForLevel();
+        drawSnakeBoard();
+        return;
+      }
+
+      snakeBody.unshift(head);
+
+      // 判断是否吃到苹果
+      if (head.x === snakeApple.x && head.y === snakeApple.y) {
+        snakeApplesInLevel++;
+        snakeTotalEarnedPts += 5 * snakeLevel; // 关卡越高每颗苹果加分越高
+        playFeedbackTone("apple");
+
+        if (snakeApplesInLevel >= 5) {
+          if (snakeLevel < 3) {
+            // 吃满 5 个进入下一关，速度加快！
+            snakeLevel++;
+            snakeApplesInLevel = 0;
+            playFeedbackTone("levelup");
+            document.getElementById("snakeStatusBanner").innerHTML = `<span class="text-emerald-700 font-black">🚀 吃满 5 个！进入第 ${snakeLevel} 关（蛇跑得更快啦！）</span>`;
+            resetSnakePositionForLevel();
+            startSnakeSpeedTicker();
+          } else {
+            // 3 关全部通关！
+            snakeTotalEarnedPts += 20;
+            updateSnakeHUD();
+            drawSnakeBoard();
+            finishSnakeMiniGame("🏆 太厉害了！成功通关全部 3 关贪吃蛇！");
+            return;
+          }
+        } else {
+          spawnSnakeApple();
+        }
+        updateSnakeHUD();
+      } else {
+        snakeBody.pop();
+      }
+
+      drawSnakeBoard();
+    }
+
+    function updateSnakeHUD() {
+      document.getElementById("snakeLevelText").textContent = snakeLevel;
+      document.getElementById("snakeApplesText").textContent = snakeApplesInLevel;
+      document.getElementById("snakeTimeLeft").textContent = Math.max(0, snakeTimeLeft);
+      document.getElementById("snakeBonusPts").textContent = snakeTotalEarnedPts;
+    }
+
+    function drawSnakeBoard() {
+      const canvas = document.getElementById("snakeCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      // 绘制棋盘草地网格
+      for (let r = 0; r < SNAKE_ROWS; r++) {
+        for (let c = 0; c < SNAKE_COLS; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? "#065F46" : "#047857";
+          ctx.fillRect(c * SNAKE_GRID_SIZE, r * SNAKE_GRID_SIZE, SNAKE_GRID_SIZE, SNAKE_GRID_SIZE);
+        }
+      }
+
+      // 绘制红苹果
+      ctx.font = "18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        "🍎",
+        snakeApple.x * SNAKE_GRID_SIZE + SNAKE_GRID_SIZE / 2,
+        snakeApple.y * SNAKE_GRID_SIZE + SNAKE_GRID_SIZE / 2 + 1
+      );
+
+      // 绘制贪吃蛇身体与蛇头
+      snakeBody.forEach((seg, idx) => {
+        const px = seg.x * SNAKE_GRID_SIZE;
+        const py = seg.y * SNAKE_GRID_SIZE;
+        ctx.fillStyle = idx === 0 ? "#FACC15" : (idx % 2 === 0 ? "#4ADE80" : "#22C55E");
+        ctx.beginPath();
+        ctx.roundRect(px + 1.5, py + 1.5, SNAKE_GRID_SIZE - 3, SNAKE_GRID_SIZE - 3, 6);
+        ctx.fill();
+
+        // 蛇头眼睛
+        if (idx === 0) {
+          ctx.fillStyle = "#1E293B";
+          ctx.beginPath();
+          ctx.arc(px + 6, py + 7, 2.2, 0, Math.PI * 2);
+          ctx.arc(px + 14, py + 7, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    function stopSnakeMiniGame() {
+      clearInterval(snakeMoveInterval);
+      clearInterval(snakeTotalClockInterval);
+      setBGMTension(false);
+    }
+
+    function finishSnakeMiniGame(reasonText) {
+      stopSnakeMiniGame();
+      document.getElementById("snakeModalCard").classList.remove("tension-border");
+      document.getElementById("snakeGameModal").classList.add("hidden");
+
+      if (snakeTotalEarnedPts > 0) {
+        scorePoints += snakeTotalEarnedPts;
+        updateScoreAndBonusUI();
+        playFeedbackTone("all_ok");
+      }
+
+      if (pendingBonusAfterSnake) {
+        pendingBonusAfterSnake = false;
+        playFeedbackTone("bonus");
+        document.getElementById("bonusModal").classList.remove("hidden");
+      } else {
+        loadNextQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 9. 100% 掌握通关成绩单弹窗
+    // =========================================================================
+    function showFinalSummary() {
+      clearInterval(preReadTimer);
+      clearInterval(answerTimer);
+      setBGMTension(false);
+      playFeedbackTone("unlock");
+
+      document.getElementById("summaryStudentMeta").textContent = `学生：${studentName} (${studentClass}) | Tahun 4 Bahasa Melayu • Unit 3: Misi Mulia`;
+      document.getElementById("sumTotalScore").textContent = `${scorePoints} 分`;
+      document.getElementById("sumTotalAttempts").textContent = `${totalAttemptsCount} 轮`;
+
+      const listBox = document.getElementById("sumReviewList");
+      listBox.innerHTML = "";
+      reviewLog.forEach((entry, idx) => {
+        const kdBadge = entry.kataDasar
+          ? `<span class="bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded font-black ml-1">KD: ${entry.kataDasar}</span>`
+          : "";
+
+        const row = document.createElement("div");
+        row.className = `p-2 rounded-xl border flex flex-wrap items-center justify-between gap-2 ${
+          entry.mastered ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"
+        }`;
+        row.innerHTML = `
+          <span><strong>第 ${idx + 1} 轮：</strong>${entry.term} (${entry.meaning})${kdBadge}</span>
+          <span class="font-black">${entry.mastered ? "✅ " + entry.note : "🔁 " + entry.note}</span>
+        `;
+        listBox.appendChild(row);
+      });
+
+      document.getElementById("summaryModal").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
